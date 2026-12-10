@@ -113,6 +113,16 @@ buyers, thin differentiation, and the cost of AI hallucination review.
 
 The example is illustrative. The council does not guarantee factual accuracy or legal advice.
 
+## Reproducible Examples
+
+Use these prompts to compare the council's output across common use cases:
+
+- [Startup pitch](examples/startup-pitch.md) — test a thin AI wrapper for demand and differentiation.
+- [Security audit](examples/security-audit.md) — find the most dangerous unaddressed pre-launch failure mode.
+- [Code review](examples/code-review.md) — review an API export endpoint before merging.
+
+To add an example, include the original prompt, preset, result, and the important context that would change the verdict.
+
 ## Test the Scoring Engine
 
 The Python scoring engine has zero third-party dependencies:

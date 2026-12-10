@@ -127,6 +127,15 @@ Ready-to-post LinkedIn and Reddit copy is available in [docs/launch-kit.md](docs
 
 To add an example, include the original prompt, preset, result, and the important context that would change the verdict.
 
+## Optional Copilot Agents
+
+Two repository-scoped custom agents are available in Copilot:
+
+- `community-launch-drafter` prepares platform-specific copy for owner review; it cannot publish.
+- `community-feedback-analyst` analyzes feedback and supplied metrics, then recommends evidence-backed improvements; it cannot edit the repository.
+
+Invoke them by name in a Copilot conversation. They are on-demand profiles, not scheduled cloud automations, and they do not have access to external social accounts or analytics.
+
 ## Test the Scoring Engine
 
 The Python scoring engine has zero third-party dependencies:

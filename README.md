@@ -78,6 +78,68 @@ Challenge this database schema and API architecture before I push to production.
 
 ---
 
+## Try It in 30 Seconds
+
+With no API setup required for the prompt protocol, install the skill and run this prompt:
+
+```bash
+git clone https://github.com/jhonkervitchverdieu-art/silent-council.git ~/.claude/skills/silent-council
+```
+
+```text
+Run the silent council on this SaaS idea:
+An AI tool that summarizes 300-page legal filings for solo attorneys
+at $49/month. --preset startup-pitch
+```
+
+The result should be a single, compact verdict rather than a roleplay transcript:
+
+```text
+🔴 VETO / STOP — Survival Score: 38/100
+The $49/month target may not compensate for low-will-to-pay
+buyers, thin differentiation, and the cost of AI hallucination review.
+
+#### 1. Fatal Flaws Uncovered
+- ...
+
+#### 2. The Core Tension Resolved
+- ...
+
+#### 3. Non-Negotiable Action Plan
+1. Interview 10 target attorneys and document one paid-use case.
+2. Build a single-document, citation-first prototype.
+3. Test whether customers will replace a spreadsheet or legal research tool.
+```
+
+The example is illustrative. The council does not guarantee factual accuracy or legal advice.
+
+## Test the Scoring Engine
+
+The Python scoring engine has zero third-party dependencies:
+
+```bash
+python3 scripts/arbiter_score.py 8 8 8 9 8 7
+python3 scripts/arbiter_score.py 9 9 2 9 9 9
+python3 -m unittest discover -s tests -v
+```
+
+Scores use a weighted average and add a 12-point penalty for each fatal dimension rated `3/10` or lower.
+
+---
+
+## Known Limits
+
+- Verdict quality depends on the context and model you provide.
+- The council is a structured critique, not empirical market research or a guarantee of correctness.
+- It may miss domain-specific risks outside the supplied context.
+- `--transcript` reveals an anonymized debate only when the host model follows the protocol.
+
+## Contributing
+
+Issues and pull requests are welcome. Good contributions include reproducible examples, preset improvements, scoring edge cases, and clear installation fixes. Please do not include secrets or private customer data.
+
+---
+
 ## License
 
 MIT

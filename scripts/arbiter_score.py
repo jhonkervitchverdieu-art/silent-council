@@ -6,6 +6,7 @@ Zero external dependencies. Enforces strict veto rules against LLM sycophancy.
 
 import sys
 import json
+import math
 
 WEIGHTS = {
     "viability": 0.20,      # The Skeptic
@@ -17,8 +18,17 @@ WEIGHTS = {
 }
 
 def evaluate_council(scores: dict) -> dict:
+    missing = [key for key in WEIGHTS if key not in scores]
+    unknown = [key for key in scores if key not in WEIGHTS]
+    if missing:
+        raise ValueError(f"Missing required scores: {', '.join(missing)}")
+    if unknown:
+        raise ValueError(f"Unknown scores: {', '.join(unknown)}")
+
     for key, val in scores.items():
-        if not (0 <= val <= 10):
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise ValueError(f"Score for {key} must be numeric.")
+        if not math.isfinite(val) or not (0 <= val <= 10):
             raise ValueError(f"Score for {key} must be between 0 and 10.")
 
     weighted_sum = sum(scores[k] * WEIGHTS[k] for k in WEIGHTS)
@@ -54,15 +64,15 @@ def main():
         )
         sys.exit(1)
 
+    keys = list(WEIGHTS.keys())
     try:
         vals = [float(x) for x in sys.argv[1:7]]
-    except ValueError:
+        scores = dict(zip(keys, vals))
+        result = evaluate_council(scores)
+    except (ValueError, KeyError):
         print("Error: All 6 scores must be numeric values between 0 and 10.", file=sys.stderr)
         sys.exit(1)
 
-    keys = list(WEIGHTS.keys())
-    scores = dict(zip(keys, vals))
-    result = evaluate_council(scores)
     print(json.dumps(result, indent=2))
 
 if __name__ == "__main__":

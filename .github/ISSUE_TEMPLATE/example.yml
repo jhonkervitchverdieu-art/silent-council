@@ -1,0 +1,18 @@
+name: Example request
+description: Request a reproducible council example
+title: "[Example]: "
+labels:
+  - example
+body:
+  - type: textarea
+    attributes:
+      label: Prompt
+      description: Include the prompt and relevant preset.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected challenge
+      description: Which domain-specific flaw or trade-off should the council expose?
+    validations:
+      required: true

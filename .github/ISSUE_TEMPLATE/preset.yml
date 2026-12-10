@@ -1,0 +1,18 @@
+name: Preset improvement
+description: Improve or propose a specialized council preset
+title: "[Preset]: "
+labels:
+  - preset
+body:
+  - type: textarea
+    attributes:
+      label: Domain
+      description: Name the workflow or domain the preset should cover.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Improvements
+      description: Describe the role overrides or scoring biases that should change.
+    validations:
+      required: true

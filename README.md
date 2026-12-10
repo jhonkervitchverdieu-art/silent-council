@@ -121,6 +121,10 @@ Use these prompts to compare the council's output across common use cases:
 - [Security audit](examples/security-audit.md) — find the most dangerous unaddressed pre-launch failure mode.
 - [Code review](examples/code-review.md) — review an API export endpoint before merging.
 
+## Launch
+
+Ready-to-post LinkedIn and Reddit copy is available in [docs/launch-kit.md](docs/launch-kit.md).
+
 To add an example, include the original prompt, preset, result, and the important context that would change the verdict.
 
 ## Test the Scoring Engine
